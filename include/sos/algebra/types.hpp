@@ -4,7 +4,7 @@
  *        primaly within the algebra namespace.
  * @author Augusto Guerra
  * @date 2026-11-02
- * @copyright Copyright (c) 2026.
+ * @copyright Copyright (c) 2026 Augusto Guerra
  */
 
 #ifndef TYPES_HPP

@@ -97,7 +97,7 @@ namespace sos::algebra {
             bool neg = (c < 0);
 
             std::string sign;
-            if (first) { sign = neg ? "- " : ""; }
+            if (first) { sign = neg ? " - " : ""; }
             else       { sign = neg ? " - " : " + "; }
 
             coefficient abs_c = abs(c);
@@ -120,11 +120,13 @@ namespace sos::algebra {
         return os;
     }
 
-    void monomialT::display() const {
+    void 
+    monomialT::display() const {
         std::cout << *this;
     }
 
-    void mvPolynomialT::display() const {
+    void 
+    mvPolynomialT::display() const {
 
         std::cout << "[Input multivariate polynomial]" << std::endl;
         std::cout << *this << std::endl;
@@ -138,3 +140,62 @@ namespace sos::algebra {
     }
 
 } // end namespace sos::algebra
+
+namespace sos::gram {
+
+    std::ostream& operator<<(std::ostream& os, const monomialBasisT& basis) {
+        size_t size = basis.get_size();
+        size_t width = ("m[" + std::to_string(size - 1) + "]").length();
+
+        for (size_t i = 0; i < size; ++i) {
+            std::string label = "m[" + std::to_string(i) + "]";
+
+            if (i>0) { os << "\n"; }
+            os << label << std::string(width - label.length(), ' ') << " = " << basis[i];
+        }
+        return(os);
+    }
+
+    void
+    monomialBasisT::display() const {
+        std::cout << "[Monomial basis]" << std::endl;
+        std::cout << *this << std::endl;
+
+        std::cout << '\n';
+
+        std::cout << "[Max degree] " << this->get_degree() << std::endl;
+        std::cout << "[Size] " << this->get_size() << std::endl;
+        std::cout << "[Homogeneous] " << (this->is_homogeneous() ? "True" : "False") << std::endl;
+    }
+
+} // end namespace sos::gram
+
+namespace sos::sdp {
+
+    std::ostream& operator<<(std::ostream& os, sdpStatusT st) {
+        if (st == sdpStatusT::feasible) {
+            os << "feasible";
+        }
+        else if (st == sdpStatusT::infeasible) {
+            os << "infeasible";
+        }
+        else {
+            os << "unknown";
+        }
+        return(os);
+    }
+
+    void
+    sdpProblemT::display() const {
+        std::cout << "[SDP problem]" << std::endl;
+        std::cout << "[Variables] " << this->get_num_vars() << std::endl;
+        std::cout << "[Equations] " << this->get_num_eqs() << std::endl;
+        std::cout << "[PSD blocks] " << this->get_num_blocks() << std::endl;
+    }
+
+    void
+    sdpSolutionT::display() const {
+        std::cout << "[SDP status] " << this->get_status() << std::endl;
+    }
+
+} // end namespace sos::sdp
